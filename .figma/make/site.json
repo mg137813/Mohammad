@@ -1,1 +1,10 @@
-{}
+{
+  "description": "فروشگاه آنلاین دلبر مزون برای کشف و خرید لباس، اکسسوری و عطر زنانه با تجربه‌ای لوکس، الهام‌بخش و آسان.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
