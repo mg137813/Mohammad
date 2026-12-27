@@ -1,20 +1,38 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Vazirmatn:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Vazirmatn:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 @theme {
   --font-sans: 'Vazirmatn', Tahoma, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
   --color-olive: #73745F;
   --color-taupe: #625B52;
   --color-beige: #DCD7CB;
   --color-ivory: #F5EFEA;
   --color-shadow: #28231E;
   --animate-reveal: reveal 750ms ease-out both;
+  --animate-film: film 1200ms cubic-bezier(.2,.7,.3,1) both;
+  --animate-curtain: curtain 650ms cubic-bezier(.7,0,.3,1) both;
+  --animate-ticker: ticker 34s linear infinite;
 }
 
 @keyframes reveal {
   from { opacity: 0; translate: 0 8px; }
   to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes film {
+  from { opacity: .25; scale: 1.035; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes curtain {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
 }
 
 @layer base {
