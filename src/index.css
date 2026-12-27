@@ -1,10 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Vazirmatn:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Vazirmatn', Tahoma, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --color-olive: #73745F;
+  --color-taupe: #625B52;
+  --color-beige: #DCD7CB;
+  --color-ivory: #F5EFEA;
+  --color-shadow: #28231E;
+  --animate-reveal: reveal 750ms ease-out both;
+}
+
+@keyframes reveal {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background: var(--color-ivory);
+    color: var(--color-taupe);
   }
+
+  button:not(:disabled) { cursor: pointer; }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
     outline: 2px solid currentColor;
