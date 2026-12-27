@@ -124,7 +124,7 @@ function currentRoute() {
 }
 
 export default function App() {
-  const [entered, setEntered] = useState(() => Boolean(window.location.hash) || sessionStorage.getItem('delbar-issue-entered') === 'yes')
+  const [entered, setEntered] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const [route, setRoute] = useState(currentRoute)
   const [mega, setMega] = useState('')
@@ -147,9 +147,13 @@ export default function App() {
     return () => window.removeEventListener('hashchange', sync)
   }, [])
   useEffect(() => {
-    if (route.view !== 'contact') window.scrollTo(0, 0)
-    else requestAnimationFrame(() => document.getElementById('contact')?.scrollIntoView())
-  }, [route])
+    if (!entered || route.view !== 'contact') {
+      window.scrollTo(0, 0)
+      return
+    }
+    const frame = requestAnimationFrame(() => document.getElementById('contact')?.scrollIntoView())
+    return () => cancelAnimationFrame(frame)
+  }, [entered, route])
   useEffect(() => {
     if (!notice) return
     const timer = window.setTimeout(() => setNotice(''), 2400)
@@ -158,7 +162,6 @@ export default function App() {
 
   function enter() {
     if (leaving) return
-    sessionStorage.setItem('delbar-issue-entered', 'yes')
     setLeaving(true)
     window.setTimeout(() => {
       setEntered(true)
